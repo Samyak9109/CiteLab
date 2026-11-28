@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Project Specific
+.planning/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.idea/
+.vscode/
+
+# Build/Artifacts
+build/
+dist/
+*.egg-info/
+tree.json
+sections.json
+verdict.json
+citelab.db
+decision.md
+design.md
+flow.md
+phases.md
+PRD.md
+
+# Dependencies
+node_modules/
+.npm
+.pnpm-store
+
+# IDE / Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Agent / Tooling (Do not push)
+.agents/
+.cline/
+.codegraph/
+.claude/
+.gsd/
+# Project Specific
+.planning/
+.taste-skill/
+.venv/
+
+# Project Docs (Do not push to GitHub - only README.md and citelab-overview.md allowed)
+*.md
+!README.md
+!citelab-overview.md
+!architecture.md
+
+# Build artifacts / logs
+*.log
+*.sqlite
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+coverage/
+htmlcov/
+*.coverage
+*.coverage.*
