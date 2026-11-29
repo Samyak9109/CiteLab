@@ -1,0 +1,67 @@
+# CiteLab Model Configuration
+# All model IDs live here - never hardcode in source code
+
+# Embedding Models
+embedding:
+  # Primary: e5-small-v2 (384 dim, fast, good quality)
+  primary: "intfloat/e5-small-v2"
+  dimension: 384
+  # Ablation fallback
+  fallback: "google/gemini-embedding-001"
+
+# Generation Models (ordered by preference)
+# LiteLLM format: provider/model
+generation:
+  - "gemini/gemini-2.5-flash"      # Primary: fast, generous free tier
+  - "groq/gpt-oss-120b"             # Fallback: high quality, 30 RPM
+  - "groq/gpt-oss-20b"              # Fallback: faster, 30 RPM
+  - "ollama/llama3.1:8b"            # Local fallback (BYOK)
+
+# Router/Classifier Model (cheap, fast)
+router: "groq/gpt-oss-20b"
+
+# Verifier Support Check Model
+verifier: "groq/gpt-oss-20b"
+
+# Reranker Model (cross-encoder for hybrid)
+reranker:
+  model: "BAAI/bge-reranker-v2-m3"
+  # Alternative: "mixedbread-ai/mxbai-rerank-xsmall-v1" (faster, smaller)
+
+# LiteLLM Global Settings
+litellm:
+  # Request timeout (seconds)
+  timeout: 60
+  # Max retries
+  max_retries: 3
+  # Temperature for generation
+  temperature: 0.1
+  # Max tokens per response
+  max_tokens: 4096
+  # Enable prompt caching
+  cache: true
+
+# Semaphore limits (concurrent requests per model)
+semaphores:
+  "gemini/gemini-2.5-flash": 10
+  "groq/gpt-oss-120b": 5
+  "groq/gpt-oss-20b": 10
+  "ollama/llama3.1:8b": 3
+
+# Model pricing (USD per 1M tokens) - for cost tracking
+pricing:
+  "gemini/gemini-2.5-flash":
+    input: 0.075
+    output: 0.30
+  "groq/gpt-oss-120b":
+    input: 0.00
+    output: 0.00
+  "groq/gpt-oss-20b":
+    input: 0.00
+    output: 0.00
+  "intfloat/e5-small-v2":
+    input: 0.00
+    output: 0.00
+  "BAAI/bge-reranker-v2-m3":
+    input: 0.00
+    output: 0.00
