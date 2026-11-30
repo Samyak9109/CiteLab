@@ -17,7 +17,7 @@ async def lifespan(_: FastAPI):
 
 def create_app() -> FastAPI:
     """Create and configure FastAPI application."""
-    get_settings()
+    settings = get_settings()
 
     app = FastAPI(
         title="CiteLab API",
@@ -26,11 +26,16 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    # CORS
+    # CORS - restrict origins in production, allow all in dev
+    if settings.environment == "production":
+        allowed_origins = ["https://app.citelab.com", "https://citelab.com"]
+    else:
+        allowed_origins = ["*"]
+
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],  # Configure for production
-        allow_credentials=True,
+        allow_origins=allowed_origins,
+        allow_credentials=settings.environment == "production",
         allow_methods=["*"],
         allow_headers=["*"],
     )
