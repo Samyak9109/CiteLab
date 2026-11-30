@@ -1,6 +1,7 @@
 """Evaluation test suite for CiteLab."""
 
 import pytest
+
 from citelab.evals.metrics import RetrievalMetrics, aggregate_metrics, compute_retrieval_metrics
 from citelab.generate import AnswerGenerator
 from citelab.models import Citation, Difficulty, Passage, Question, QuestionType
