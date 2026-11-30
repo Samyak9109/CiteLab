@@ -387,7 +387,7 @@ const AskScreen = () => {
                               </button>
                               <VerificationChip status={citation.status || 'not_found'} />
                             </div>
-                            <blockquote className="italic text-sm bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg border-l-4 border-amber-500">
+                            <blockquote className="italic text-sm bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg bg-gradient-to-r from-amber-500/10 to-transparent">
                               "{citation.quote}"
                             </blockquote>
                           </div>
@@ -454,13 +454,11 @@ const AskScreen = () => {
       </footer>
 
       {/* Citation Drawer */}
-      {showDrawer && selectedCitation && (
-        <CitationDrawer
+      <CitationDrawer
           citation={selectedCitation}
           onClose={() => { setShowDrawer(false); setSelectedCitation(null); }}
           passages={passages}
         />
-      )}
 
       {/* Lenis */}
       <script
