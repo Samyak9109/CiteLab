@@ -26,7 +26,7 @@ class RetrievalMetrics:
 def compute_retrieval_metrics(
     question: Question,
     retrieved: list[Passage],
-    k_values: list[int] = None,
+    k_values: list[int] | None = None,
 ) -> RetrievalMetrics:
     """Compute retrieval metrics for a single question."""
     # Get gold article IDs from question citations
