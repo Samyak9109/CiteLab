@@ -73,6 +73,11 @@ async def get_embedding_remote(text: str, model: str = "intfloat/e5-small-v2") -
     return embedder.embed_query_dense(text)
 
 
+_EMBEDDER: Embedder | None = None
+
 def get_embedder() -> Embedder:
-    """Get embedder instance."""
-    return Embedder()
+    """Get shared singleton embedder instance."""
+    global _EMBEDDER
+    if _EMBEDDER is None:
+        _EMBEDDER = Embedder()
+    return _EMBEDDER
