@@ -1,0 +1,45 @@
+# Build artifacts / dependencies
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+node_modules/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# VCS / tooling
+.git/
+.github/
+.claude/
+.agents/
+.cline/
+.gsd/
+.planning/
+.impeccable
+.taste-skill/
+
+# Large artifacts
+*.log
+*.sqlite
+*.db
+coverage/
+htmlcov/
+*.coverage*
+artifacts/
+tree.json
+sections.json
+verdict.json
+
+# Docs (mostly excluded by .gitignore anyway)
+*.md
+!README.md
+!citelab-overview.md
+!architecture.md

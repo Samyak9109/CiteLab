@@ -13,7 +13,14 @@ RUN pip install uv
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
+# Create non-root user for security
+RUN groupadd --system appgroup && useradd --system --gid appgroup --create-home appuser
+
 COPY . .
+
+RUN chown -R appuser:appgroup /app
+
+USER appuser
 
 EXPOSE 8000
 
