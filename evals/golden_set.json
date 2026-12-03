@@ -1,0 +1,391 @@
+[
+  {
+    "id": "Q001",
+    "question": "How does Regulation (EU) 2024/1689 define an 'AI system'?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "easy",
+    "reasoning_hops": 1,
+    "reference_answer": "An 'AI system' is a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments.",
+    "key_facts": [
+      "machine-based system",
+      "designed to operate with varying levels of autonomy",
+      "may exhibit adaptiveness after deployment",
+      "for explicit or implicit objectives infers from input how to generate outputs",
+      "outputs such as predictions, content, recommendations or decisions",
+      "outputs can influence physical or virtual environments"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "1",
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "provider",
+      "deployer"
+    ],
+    "edge_case_tags": [
+      "none"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "Q002",
+    "question": "Who counts as a 'provider' under the AI Act?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "easy",
+    "reasoning_hops": 1,
+    "reference_answer": "A provider is a natural or legal person, public authority, agency or other body that develops an AI system or a general-purpose AI model, or that has one developed, and places it on the market or puts the AI system into service under its own name or trademark, whether for payment or free of charge.",
+    "key_facts": [
+      "natural or legal person, public authority, agency or other body",
+      "develops an AI system or general-purpose AI model, or has one developed",
+      "places it on the market or puts the AI system into service",
+      "under its own name or trademark",
+      "whether for payment or free of charge"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "3",
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "provider"
+    ],
+    "edge_case_tags": [
+      "none"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "Q003",
+    "question": "What is the difference between 'placing on the market', 'making available on the market' and 'putting into service' in the AI Act?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "hard",
+    "reasoning_hops": 3,
+    "reference_answer": "'Placing on the market' is the first making available of an AI system or general-purpose AI model on the Union market. 'Making available on the market' is the supply of an AI system or GPAI model for distribution or use on the Union market in the course of a commercial activity, whether paid or free. 'Putting into service' is the supply of an AI system for first use directly to the deployer or for own use in the Union for its intended purpose.",
+    "key_facts": [
+      "placing on the market = first making available on the Union market",
+      "making available on the market = supply for distribution or use in the course of a commercial activity, paid or free",
+      "putting into service = supply for first use directly to the deployer or for own use in the Union for its intended purpose"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "9",
+        "annex": null,
+        "recital": null
+      },
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "10",
+        "annex": null,
+        "recital": null
+      },
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "11",
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "provider",
+      "importer",
+      "distributor",
+      "deployer"
+    ],
+    "edge_case_tags": [
+      "similar_pair",
+      "list",
+      "multi_hop"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "Q004",
+    "question": "What does 'substantial modification' mean in the AI Act, and which changes are not substantial for continuously learning high-risk systems?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "medium",
+    "reasoning_hops": 2,
+    "reference_answer": "A substantial modification is a change to an AI system after its placing on the market or putting into service that is not foreseen or planned in the initial conformity assessment by the provider and as a result of which compliance with Chapter III, Section 2 is affected or the intended purpose assessed is modified. For high-risk systems that continue to learn, changes pre-determined by the provider at the initial conformity assessment and recorded in the technical documentation (Annex IV point 2(f)) do not constitute a substantial modification.",
+    "key_facts": [
+      "change after placing on the market or putting into service",
+      "not foreseen or planned in the initial conformity assessment",
+      "compliance with Chapter III Section 2 is affected or the intended purpose assessed is modified",
+      "pre-determined changes of continuously learning high-risk systems are not substantial",
+      "pre-determined changes must be in the technical documentation under Annex IV point 2(f)"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "23",
+        "annex": null,
+        "recital": null
+      },
+      {
+        "article": "43",
+        "paragraph": "4",
+        "point": null,
+        "annex": null,
+        "recital": null
+      },
+      {
+        "article": null,
+        "paragraph": "2",
+        "point": "f",
+        "annex": "IV",
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "provider"
+    ],
+    "edge_case_tags": [
+      "role_shift",
+      "ambiguity",
+      "multi_hop"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "Q005",
+    "question": "How does the AI Act distinguish 'biometric identification' from 'biometric verification'?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "medium",
+    "reasoning_hops": 2,
+    "reference_answer": "Biometric identification is the automated recognition of physical, physiological, behavioural or psychological human features to establish a person's identity by comparing their biometric data with the biometric data of individuals stored in a database (one-to-many). Biometric verification is the automated one-to-one verification, including authentication, of the identity of natural persons by comparing their biometric data to previously provided biometric data.",
+    "key_facts": [
+      "identification compares an individual's biometric data to data of individuals stored in a database",
+      "verification is automated one-to-one verification including authentication",
+      "verification compares to previously provided biometric data"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "35",
+        "annex": null,
+        "recital": null
+      },
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "36",
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "provider",
+      "deployer"
+    ],
+    "edge_case_tags": [
+      "similar_pair",
+      "borderline",
+      "multi_hop"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "Q006",
+    "question": "Which events qualify as a 'serious incident' under the AI Act?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "easy",
+    "reasoning_hops": 1,
+    "reference_answer": "A serious incident is an incident or malfunctioning of an AI system that directly or indirectly leads to any of: (a) the death of a person or serious harm to a person's health; (b) a serious and irreversible disruption of the management or operation of critical infrastructure; (c) the infringement of obligations under Union law intended to protect fundamental rights; (d) serious harm to property or the environment.",
+    "key_facts": [
+      "death of a person or serious harm to health",
+      "serious and irreversible disruption of management or operation of critical infrastructure",
+      "infringement of obligations under Union law intended to protect fundamental rights",
+      "serious harm to property or the environment",
+      "incident or malfunctioning, directly or indirectly leading"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "49",
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "provider",
+      "deployer"
+    ],
+    "edge_case_tags": [
+      "list"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "Q007",
+    "question": "Who is a 'deployer' under the AI Act, and when is a person NOT a deployer?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "easy",
+    "reasoning_hops": 1,
+    "reference_answer": "A deployer is a natural or legal person, public authority, agency or other body using an AI system under its authority, except where the AI system is used in the course of a personal non-professional activity. A natural person using an AI system in a purely personal, non-professional activity is therefore not a deployer.",
+    "key_facts": [
+      "uses an AI system under its authority",
+      "natural or legal person, public authority, agency or other body",
+      "excludes use in the course of a personal non-professional activity"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "4",
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "deployer"
+    ],
+    "edge_case_tags": [
+      "scope",
+      "negation"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "Q008",
+    "question": "How is a 'safety component' defined after the 2026 Digital Omnibus amendments, and which AI systems are expressly not safety components?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "hard",
+    "reasoning_hops": 3,
+    "reference_answer": "A 'safety component' is a component of a product or of an AI system which fulfils a safety function for that product or AI system, or whose failure or malfunctioning endangers the health and safety of persons or property; a component fulfils a safety function where its intended purpose is to prevent or mitigate risks to health and safety of persons or property. AI systems solely used for non-safety related aspects of user assistance, performance optimisation, service efficiency, automation or convenience or quality control do not qualify, but systems whose failure or malfunctioning would endanger health and safety do qualify.",
+    "key_facts": [
+      "component of a product or AI system fulfilling a safety function, or whose failure endangers health and safety of persons or property",
+      "safety function = intended purpose is to prevent or mitigate risks to health and safety of persons or property",
+      "solely non-safety uses (user assistance, performance optimisation, service efficiency, automation, convenience, quality control) are not safety components",
+      "systems whose failure or malfunctioning would endanger health and safety still qualify"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "14",
+        "annex": null,
+        "recital": null
+      },
+      {
+        "article": "6",
+        "paragraph": "1a",
+        "point": null,
+        "annex": null,
+        "recital": null
+      },
+      {
+        "article": "6",
+        "paragraph": "1b",
+        "point": null,
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "provider",
+      "product_manufacturer"
+    ],
+    "edge_case_tags": [
+      "borderline",
+      "ambiguity",
+      "multi_hop"
+    ],
+    "notes": "Wording as amended by Regulation (EU) 2026/1744."
+  },
+  {
+    "id": "Q009",
+    "question": "What is a 'real-time remote biometric identification system' under the AI Act?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "easy",
+    "reasoning_hops": 1,
+    "reference_answer": "It is a remote biometric identification system in which the capturing of biometric data, the comparison and the identification all occur without a significant delay, comprising not only instant identification but also limited short delays in order to avoid circumvention.",
+    "key_facts": [
+      "a remote biometric identification system",
+      "capture, comparison and identification occur without significant delay",
+      "includes limited short delays to avoid circumvention"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "42",
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "law_enforcement_authority",
+      "provider"
+    ],
+    "edge_case_tags": [
+      "none"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "Q010",
+    "question": "How does the AI Act define a 'general-purpose AI model', and which models are excluded from that definition?",
+    "answerable": true,
+    "question_type": "definition",
+    "difficulty": "easy",
+    "reasoning_hops": 1,
+    "reference_answer": "A general-purpose AI model is an AI model, including where trained with a large amount of data using self-supervision at scale, that displays significant generality, is capable of competently performing a wide range of distinct tasks regardless of how it is placed on the market, and can be integrated into a variety of downstream systems or applications. AI models used for research, development or prototyping activities before they are placed on the market are excluded.",
+    "key_facts": [
+      "displays significant generality",
+      "capable of competently performing a wide range of distinct tasks",
+      "can be integrated into a variety of downstream systems or applications",
+      "includes models trained with large data using self-supervision at scale",
+      "excludes models used for research, development or prototyping before placing on the market"
+    ],
+    "citations": [
+      {
+        "article": "3",
+        "paragraph": null,
+        "point": "63",
+        "annex": null,
+        "recital": null
+      }
+    ],
+    "chapter": "I",
+    "actors": [
+      "provider",
+      "downstream_provider"
+    ],
+    "edge_case_tags": [
+      "scope"
+    ],
+    "notes": ""
+  }
+]

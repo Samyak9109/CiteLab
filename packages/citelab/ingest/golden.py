@@ -1,8 +1,7 @@
-"""Golden set generation and validation for CiteLab."""
+"""Golden set validation for CiteLab."""
 
 import json
 import logging
-import random
 from pathlib import Path
 from typing import Any
 
@@ -10,60 +9,6 @@ from rapidfuzz import fuzz
 
 logger = logging.getLogger(__name__)
 
-# Question types for the golden set
-QUESTION_TYPES = [
-    "definition",        # What is X? (e.g., "What is a high-risk AI system?")
-    "obligation",        # What must X do? (e.g., "What are the obligations of providers of high-risk AI systems?")
-    "procedure",         # How to do X? (e.g., "How to conduct a conformity assessment?")
-    "cross_reference",   # References between articles (e.g., "Which articles does Article 6 refer to?")
-    "classification",    # Classification questions (e.g., "Is biometric identification high-risk?")
-    "exception",         # Exceptions/exemptions (e.g., "What are the exceptions to Article 5?")
-]
-
-GOLDEN_SET_PROMPT = """You are a legal expert creating a benchmark dataset for EU AI Act compliance.
-
-Generate {count} diverse questions about the EU AI Act, distributed across these 6 types:
-1. **definition** - "What is X?" (e.g., "What is a high-risk AI system?")
-2. **obligation** - "What must X do?" (e.g., "What are provider obligations for high-risk AI?")
-3. **procedure** - "How to do X?" (e.g., "How to conduct a conformity assessment?")
-4. **cross_reference** - Cross-references between articles (e.g., "Which articles does Article 6 refer to?")
-5. **classification** - Classification questions (e.g., "Is real-time biometric ID high-risk?")
-6. **exception** - Exceptions/exemptions (e.g., "What are the exceptions to Article 5?")
-
-Requirements:
-- Questions must be specific and answerable from the Act text
-- Include the exact article/paragraph citation for the answer
-- Cover all chapters and annexes
-- Mix of easy (direct lookup) and hard (multi-hop reasoning) questions
-- No questions requiring external knowledge
-
-Output format: JSONL with one question per line:
-{{
-  "id": "Q001",
-  "question": "What is a high-risk AI system under the EU AI Act?",
-  "type": "definition",
-  "answer": "A high-risk AI system is defined in Article 6...",
-  "citations": [
-    {{"article_id": "Art. 6(1)", "quote": "high-risk AI systems...", "section_path": "..."}},
-    {{"article_id": "Annex III 1(a)", "quote": "Biometric identification...", "section_path": "..."}}
-  ],
-  "difficulty": "easy|medium|hard",
-  "holdout": false
-}}
-
-Generate {count} questions now."""
-
-
-def generate_golden_set(
-    _output_path: Path = Path("evals/golden/golden_v1.jsonl"),
-    _count: int = 110,
-) -> list[dict[str, Any]]:
-    """Generate golden set using LLM (placeholder - to be implemented with actual LLM)."""
-    # This is a placeholder - actual LLM generation would go here
-    # For now, return empty list
-    logger.warning("generate_golden_set not yet implemented - requires LLM gateway")
-    res: list[dict[str, Any]] = []
-    return res
 
 
 def load_sections(sections_path: Path = Path("artifacts/sections.json")) -> dict[str, Any]:
@@ -149,50 +94,6 @@ def span_check(
     return results
 
 
-def filter_holdout(
-    golden_path: Path = Path("evals/golden/golden_v1.jsonl"),
-    holdout_count: int = 20,
-    output_path: Path = Path("evals/golden/golden_v1.jsonl"),
-) -> list[dict[str, Any]]:
-    """Mark holdout questions and save final golden set."""
-    questions: list[dict[str, Any]] = []
-    with golden_path.open() as f:
-        for line in f:
-            questions.append(json.loads(line))
-
-    # Sort by difficulty and type for balanced holdout
-    random.seed(42)
-    random.shuffle(questions)
-
-    # Mark last N as holdout, ensuring diversity across types
-    type_counts: dict[str, int] = {}
-    holdout: list[dict[str, Any]] = []
-    main: list[dict[str, Any]] = []
-
-    for q in questions:
-        q_type = q.get("type", "unknown")
-        if len(holdout) < holdout_count and type_counts.get(q_type, 0) < holdout_count // 6 + 1:
-            q["holdout"] = True
-            holdout.append(q)
-            type_counts[q_type] = type_counts.get(q_type, 0) + 1
-        else:
-            q["holdout"] = False
-            main.append(q)
-
-    # If not enough holdout, add more
-    while len(holdout) < holdout_count and main:
-        q = main.pop()
-        q["holdout"] = True
-        holdout.append(q)
-
-    final = main + holdout
-
-    with output_path.open("w") as f:
-        for q in final:
-            f.write(json.dumps(q, ensure_ascii=False) + "\n")
-
-    logger.info(f"Final golden set: {len(main)} main + {len(holdout)} holdout = {len(final)} total")
-    return final
 
 
 if __name__ == "__main__":
